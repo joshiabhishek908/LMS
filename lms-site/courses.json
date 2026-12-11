@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mean-stack",
+    "name": "MEAN Stack",
+    "description": null,
+    "price": 4999,
+    "currency": "INR",
+    "duration": null,
+    "difficultyLevel": null,
+    "modules": ["MongoDB", "Express.js", "Angular", "Node.js"]
+  },
+  {
+    "id": "full-stack",
+    "name": "Full Stack",
+    "description": null,
+    "price": 5999,
+    "currency": "INR",
+    "duration": null,
+    "difficultyLevel": null,
+    "modules": ["JavaScript", "Spring Boot", "MySQL"]
+  }
+]

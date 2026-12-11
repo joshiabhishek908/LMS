@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run from any working directory, including Git GUI clients.
+root=$(git rev-parse --show-toplevel) || exit 1
+node "$root/hooks/quality/check.mjs"

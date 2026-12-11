@@ -1,0 +1,36 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Quality Report — PDF-grounded Chatbot</title>
+  <style>
+    :root { color: #17243a; background: #f3f6fa; font: 16px/1.55 system-ui, sans-serif; }
+    body { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem; }
+    main { padding: 2rem; border: 1px solid #dce3eb; border-radius: 12px; background: white; }
+    h1, h2 { color: #122d49; } h1 { margin-top: 0; } h2 { margin-top: 2rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .75rem; border-bottom: 1px solid #dce3eb; text-align: left; vertical-align: top; }
+    code { overflow-wrap: anywhere; background: #eef2f6; padding: .1rem .25rem; border-radius: 3px; }
+    .pass { color: #11683f; font-weight: 700; }
+    @media (max-width: 650px) { main { padding: 1rem; } table, tbody, tr, td, th { display: block; } thead { display: none; } td { border: 0; padding: .3rem; } tr { border-bottom: 1px solid #dce3eb; padding: .6rem 0; } }
+  </style>
+</head>
+<body><main>
+  <h1>Code Quality Report — PDF-grounded Chatbot</h1>
+  <p>Review date: 11 December 2026</p>
+  <p class="pass">The repository quality hook passed. Chatbot answers now use local PDF retrieval and do not call an AI provider or require its API key.</p>
+  <h2>Checks performed</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><code>node hooks/quality/check.mjs</code></td><td>Passed: site lint, frontend lint, server syntax, MCP PDF server syntax, both production builds, and configured tests.</td></tr>
+      <tr><td>Site unit tests (<code>node --test</code>)</td><td>Passed: 3 tests for relevant sentence ranking/page references, no-match fallback, stop-word-only queries, and result limits.</td></tr>
+      <tr><td>MCP PDF retrieval</td><td>Passed against LMSPrd.pdf without provider credentials; the MVP query returned page-cited requirement excerpts.</td></tr>
+      <tr><td>Chatbot runtime/config scan</td><td>No provider key, model endpoint, or API URL references remain in chatbot runtime or the environment example.</td></tr>
+    </tbody>
+  </table>
+  <h2>Coverage limitations</h2>
+  <p>The frontend project has no configured test script. An authenticated browser-to-API chat response was not exercised because the browser session is not signed in; the MCP retrieval path and answer formatting were exercised directly. Cross-browser and mobile device testing remain release checks.</p>
+</main></body>
+</html>
